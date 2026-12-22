@@ -13,6 +13,7 @@ import numpy as np
 from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty,
                        PointerProperty, StringProperty)
 from bpy.types import Operator, Panel, PropertyGroup
+from . import feedback
 
 def _version():
     try:
@@ -336,6 +337,7 @@ class IPIL_PT_panel(Panel):
     bl_region_type = "UI"
     bl_category = "Image Per Instance Lite"
 
+    @feedback.below
     def draw(self, context):
         p = _p(context)
         col = self.layout.column(align=True)
