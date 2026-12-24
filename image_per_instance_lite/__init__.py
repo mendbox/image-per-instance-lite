@@ -13,7 +13,7 @@ import numpy as np
 from bpy.props import (BoolProperty, CollectionProperty, EnumProperty, FloatProperty, FloatVectorProperty, IntProperty,
                        PointerProperty, StringProperty)
 from bpy.types import Operator, Panel, PropertyGroup
-from . import feedback
+from . import feedback, upsell
 
 def _version():
     try:
@@ -352,11 +352,15 @@ class IPIL_PT_panel(Panel):
         box = self.layout.box()
         for n, line in enumerate(textwrap.wrap(FULL_TEXT, max(16, int((context.region.width - 70) / (7.5 * context.preferences.system.ui_scale))))):
             box.label(text=line, icon="INFO" if n == 0 else "BLANK1")
-        box.operator("wm.url_open", text="Get the full version", icon="URL").url = FULL_URL
+        upsell.draw_locked(self.layout, "More", "MODIFIER",
+                           ("Geometry Nodes Instances", "Shuffle", "Fit Modes", "Glowing Screens"))
+        upsell.draw_full(self.layout)
         self.layout.label(text=f"Image Per Instance Lite v{VERSION}")
 
 
 classes = (IPIL_Props, IPIL_OT_build, IPIL_OT_apply, IPIL_PT_panel)
+classes = upsell.classes + classes
+
 
 
 def register():
